@@ -1,0 +1,23 @@
+
+# Bases de dados brutas
+dados/brutos/
+
+# Bases processadas
+dados/processados/
+
+# Arquivos temporários do Python
+__pycache__/
+*.py[cod]
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Configurações locais
+.spyderproject
+.spyproject/
+.ipynb_checkpoints/
+
+# Arquivos temporários
+*.tmp
+*.log
