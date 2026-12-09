@@ -1,3 +1,58 @@
+"""
+Projeto: Análise epidemiológica da dengue na Bahia
+Arquivo: 02_criar_amostra.py
+
+Descrição:
+    Seleciona uma amostra aleatória de 10.000 registros da base
+    de notificações de dengue de 2019, considerando exclusivamente
+    registros de residentes no estado da Bahia.
+
+    A seleção é realizada por meio de amostragem por reservatório
+    (reservoir sampling), com leitura dos dados em blocos (chunks) para
+    reduzir o consumo de memória.
+
+Entrada:
+    dados/brutos/DENGBR19.csv
+
+Critérios e parâmetros:
+    - Filtro geográfico: SG_UF = 29 (Bahia).
+    - Unidade de seleção: registro de notificação.
+    - Tamanho da amostra: 10.000 registros.
+    - Método: amostragem aleatória simples sem reposição.
+    - Semente aleatória: 42.
+    - Tamanho dos blocos de leitura: 50.000 registros.
+
+Variáveis selecionadas:
+    - DT_NOTIFIC: data da notificação.
+    - DT_SIN_PRI: data dos primeiros sintomas.
+    - SG_UF: unidade da Federação de residência.
+    - ID_MN_RESI: código do município de residência.
+    - CS_SEXO: sexo.
+    - NU_IDADE_N: idade codificada.
+
+Saída:
+    dados/processados/amostra_dengue_bahia_2019.csv
+
+Reprodutibilidade:
+    A semente aleatória fixa permite reproduzir a amostragem,
+    desde que sejam mantidos o arquivo de entrada, a ordenação
+    dos registros, os parâmetros e a implementação do script.
+
+Versionamento e armazenamento:
+    - Os dados brutos e processados permanecem armazenados localmente.
+    - Os diretórios dados/brutos/ e dados/processados/ são ignorados
+      pelo Git, conforme configuração do arquivo .gitignore.
+    - Os arquivos de dados não são enviados ao GitHub.
+    - Os scripts e a documentação são versionados no repositório.
+
+Dependências:
+    - pandas
+    - random (biblioteca padrão do Python)
+    - pathlib (biblioteca padrão do Python)
+
+Execução:
+    python scripts/02_criar_amostra.py
+"""
 
 from pathlib import Path
 import pandas as pd
